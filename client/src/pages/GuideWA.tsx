@@ -33,6 +33,10 @@ const FAQ: { q: string; a: string }[] = [
     a: 'WorkSafe WA has separate codes: Workplace behaviour (bullying, harassment, discrimination and misconduct) and Violence and aggression at work.',
   },
   {
+    q: 'Is there a separate WA code for FIFO workers?',
+    a: 'Yes. WorkSafe WA has an approved code of practice on psychosocial risks for FIFO workers in the resources and construction sectors. It applies alongside the general psychosocial hazards code.',
+  },
+  {
     q: 'Must I follow the code?',
     a: 'It does not have the legal force of a regulation, but a court may use it as a standard. The code’s rule is to follow it or adopt another way that gives the same level of protection.',
   },
@@ -124,7 +128,7 @@ export function GuideWA() {
         </div>
 
         <p className="mt-4 text-sm italic text-muted">
-          Last reviewed 10 November 2026. General information only, not legal advice. Always check the current
+          Last reviewed 7 December 2026. General information only, not legal advice. Always check the current
           legislation and WorkSafe WA guidance.
         </p>
 
@@ -191,6 +195,25 @@ export function GuideWA() {
         </p>
         <p className="mt-3 text-muted">
           <strong className="text-ink">Workplace behaviour</strong> covers bullying, harassment (including sexual harassment), discrimination and misconduct by workers. <strong className="text-ink">Violence and aggression at work</strong> covers threats and assaults, including sexual harassment and sexual assault, from customers, clients, patients, students and other external parties, and sets out the steps for developing a prevention plan. Both codes say sexual harassment should be reported to WorkSafe WA if it meets the notification threshold.
+        </p>
+        <h2 className="mt-10 font-serif text-2xl text-ink">Working in a FIFO operation? There’s a separate code</h2>
+        <p className="mt-3 text-muted">
+          WorkSafe WA has published a code of practice for psychosocial risks in fly-in fly-out work in the resources and construction sectors. It is an approved code under section 274 of the Work Health and Safety Act 2020, and it sits alongside the general psychosocial hazards code, not in place of it.
+        </p>
+        <p className="mt-3 text-muted">
+          <strong className="text-ink">Who it covers.</strong> The code uses “FIFO” for any arrangement where workers travel to a remote site beyond daily commuting range and stay in accommodation there, including drive-in drive-out and bus-in bus-out. It applies to mines (including exploration), onshore and offshore petroleum and geothermal facilities in State coastal waters, and construction sites, whether or not they are at a mine or energy facility. A green-energy construction site is one of its examples.
+        </p>
+        <p className="mt-3 text-muted">
+          <strong className="text-ink">Accommodation counts.</strong> The code says psychosocial risks must be managed at workers’ accommodation. It also notes that workers may not realise their accommodation can be treated as a workplace under WHS law, which affects how conduct and behaviour there are handled.
+        </p>
+        <p className="mt-3 text-muted">
+          <strong className="text-ink">Hazards the code singles out.</strong> Beyond the general list, it names features common to FIFO work: roster length and compression, travel and commuting arrangements, isolation, high workload with little control (over rosters, for instance), motelling or non-permanent room allocation, limited chances for meaningful social contact at the accommodation, and job insecurity among contractors and labour-hire workers. It also lists lack of control over accommodation, rosters and travel as hazards in their own right.
+        </p>
+        <p className="mt-3 text-muted">
+          <strong className="text-ink">Reviews and reporting.</strong> The code lists when to review controls, including after a notifiable or reportable incident, after a psychological injury (or a physical injury where psychosocial risk likely contributed), when consultation points to a review, when a health and safety representative asks for one, and at agreed dates such as annually. For mines, the WHS Mines Regulations add reporting duties: a psychosocial incident can be reportable, including a suicide or attempted suicide at a mine or its workers’ accommodation, and mine operators must keep records of certain reviews.
+        </p>
+        <p className="mt-3 text-muted">
+          <strong className="text-ink">What to do with it.</strong> If you run or contract into a FIFO operation, read the code alongside the general one, and check that your hazard register covers rosters, travel and accommodation, not just the workplace itself. The code is the authority here. This page is a summary, not a substitute. Humanora’s hazard library includes four related hazards: roster length and compression, travel and commuting, workers’ accommodation conditions, and lack of control over rosters, travel and accommodation.
         </p>
         <h2 className="mt-10 font-serif text-2xl text-ink">Officers have a duty too</h2>
         <p className="mt-3 text-muted">
@@ -271,6 +294,11 @@ export function GuideWA() {
             <li>
               <a className="text-accent hover:underline" href="https://www.worksafe.wa.gov.au/publications/code-practice-violence-and-aggression-work" target="_blank" rel="noopener noreferrer">
                 WorkSafe WA: Violence and aggression at work, Code of practice
+              </a>
+            </li>
+            <li>
+              <a className="text-accent hover:underline" href="https://www.worksafe.wa.gov.au/system/files/documents/2026-11/WS_CP_Psychosocial-risks-at-work-for-FIFO-workers.pdf" target="_blank" rel="noopener noreferrer">
+                WorkSafe WA: Psychosocial risks at work for FIFO workers in the resources and construction sectors, Code of practice, PDF
               </a>
             </li>
           </ul>
