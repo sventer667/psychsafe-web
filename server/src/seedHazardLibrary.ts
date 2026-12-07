@@ -192,6 +192,38 @@ const HAZARD_CONTROLS: Record<string, string[]> = {
     'Administrative controls: maintain and enforce an anti-discrimination policy with mandatory training and defined complaint pathways.',
     'Individual support: provide independent support and counselling for workers who have experienced discrimination.',
   ],
+  'Roster length and compression': [
+    'Eliminate: redesign the roster to remove the longest swings and the most compressed work-to-leave ratios where reasonably practicable.',
+    'Substitute: replace the hardest roster pattern with a more balanced one, or rotate workers off the heaviest pattern on a set cycle.',
+    'Isolate: protect days off and travel-recovery time so work contact and call-outs don\'t intrude on them.',
+    'Engineering / system controls: use rostering tools that count unpaid travel and transition time towards hours, flag compressed patterns and show the ratio of work to leave days before a roster is published.',
+    'Administrative controls: consult workers and health and safety representatives before changing rosters, publish rosters in advance, and review them after incidents, injuries and complaints.',
+    'Individual support: give workers access to an employee assistance program and a way to raise roster-related strain with someone who can act on it.',
+  ],
+  'Travel and commuting': [
+    'Eliminate: remove unnecessary travel legs, for example by consolidating transfers or using closer pick-up points.',
+    'Substitute: replace the most tiring or least reliable travel arrangements with shorter, more predictable alternatives.',
+    'Isolate: keep travel time apart from work obligations, so no tasks or calls are expected during transit.',
+    'Engineering / system controls: build travel time into the roster and fatigue calculations, and use booking systems that give workers early confirmation of flights and transfers.',
+    'Administrative controls: consult workers about travel options, set limits on travel immediately before or after a long shift, and have a plan for delays.',
+    'Individual support: provide guidance on managing fatigue after travel, and a contact for workers affected by a disrupted trip.',
+  ],
+  'Workers\' accommodation conditions': [
+    'Eliminate: remove the worst accommodation features, such as noise sources near sleeping areas and room changes in the middle of a swing, where reasonably practicable.',
+    'Substitute: replace motelling (moving workers between rooms) with a consistent room allocation for each worker.',
+    'Isolate: separate sleeping areas from noisy work, plant and social areas, and provide secure, lockable rooms.',
+    'Engineering / system controls: design the village layout to encourage social contact while protecting privacy, and provide reliable communication links so workers can reach family and support services.',
+    'Administrative controls: set and communicate accommodation conduct standards, make clear that accommodation can be treated as a workplace, consult workers about conditions, and have a reporting route for incidents there.',
+    'Individual support: give workers an accessible, confidential way to raise accommodation concerns and to reach support services while on site.',
+  ],
+  'Lack of control over rosters, travel and accommodation': [
+    'Eliminate: build in genuine choice, such as roster preferences, swing swaps and room preferences, rather than fixing everything centrally.',
+    'Substitute: replace fixed, top-down allocation with a process where workers can request changes and see why decisions were made.',
+    'Isolate: give workers control over the parts that can be flexible, such as meal times, sleep schedules and use of facilities, even where the roster is fixed.',
+    'Engineering / system controls: use self-service tools that let workers see, request and swap rosters and travel, and record the outcome.',
+    'Administrative controls: consult workers and health and safety representatives about rosters, travel and accommodation before finalising them, and review the requests and outcomes regularly.',
+    'Individual support: train supervisors to respond to concerns about rosters and accommodation, and provide EAP access for workers affected.',
+  ],
 }
 
 const STATES = ['NSW', 'VIC', 'QLD', 'WA', 'SA', 'TAS', 'ACT', 'NT'] as const
@@ -210,6 +242,16 @@ const LEGISLATION_BASE: Record<(typeof STATES)[number], string> = {
 const VIC_VIOLENCE_NOTE =
   'WorkSafe Victoria publishes guidance on preventing and managing occupational violence and aggression in health services. Each regulator publishes its own codes and guidance.'
 
+const WA_FIFO_CODE =
+  'Psychosocial risks at work for FIFO workers in the resources and construction sectors, Code of practice (2026) (WA)'
+
+export const FIFO_HAZARDS = [
+  'Roster length and compression',
+  'Travel and commuting',
+  'Workers\' accommodation conditions',
+  'Lack of control over rosters, travel and accommodation',
+]
+
 export function legislationFor(hazard: string): Record<string, string> {
   const out: Record<string, string> = {}
   for (const state of STATES) {
@@ -217,6 +259,9 @@ export function legislationFor(hazard: string): Record<string, string> {
   }
   if (hazard === 'Violence and aggression') {
     out.VIC = `${LEGISLATION_BASE.VIC}. ${VIC_VIOLENCE_NOTE}`
+  }
+  if (FIFO_HAZARDS.includes(hazard)) {
+    out.WA = `${LEGISLATION_BASE.WA}; ${WA_FIFO_CODE}`
   }
   return out
 }
@@ -245,6 +290,10 @@ const HAZARDS: { name: string; category: string; description: string }[] = [
   { name: 'High emotional labour demands', category: 'Job design', description: 'Requirement to manage or suppress emotions as part of the role (e.g. frontline, care, enforcement work).' },
   { name: 'Poor organisational communication', category: 'Change & justice', description: 'Information relevant to workers\' roles, safety, or the organisation is withheld, delayed, or unclear.' },
   { name: 'Discrimination', category: 'Conduct', description: 'Unfavourable treatment of a worker based on a protected attribute.' },
+  { name: 'Roster length and compression', category: 'Job design', description: 'Roster patterns, such as long swings, compressed days off, or little time between swings, that limit recovery and time at home, including FIFO and other remote rotations.' },
+  { name: 'Travel and commuting', category: 'Job design', description: 'Long, unpredictable or tiring travel to and from a remote site, including flights, drives and transfers, that adds to work time and cuts recovery time.' },
+  { name: 'Workers\' accommodation conditions', category: 'Environment', description: 'Accommodation at or near a remote site that is noisy, unpredictable, insecure, or offers few chances for privacy, rest or meaningful social contact.' },
+  { name: 'Lack of control over rosters, travel and accommodation', category: 'Job design', description: 'Workers have little or no say over their roster, travel arrangements or accommodation, including the timing of meals, sleep and daily routines.' },
 ]
 
 export function seedHazardLibrary(db: DatabaseSync) {
@@ -265,4 +314,4 @@ export function seedHazardLibrary(db: DatabaseSync) {
   console.log(`Seeded hazard library with ${HAZARDS.length} entries`)
 }
 
-export { HAZARD_CONTROLS }
+export { HAZARD_CONTROLS, HAZARDS }

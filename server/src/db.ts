@@ -1,6 +1,6 @@
 import { DatabaseSync } from 'node:sqlite'
 import { existsSync } from 'node:fs'
-import { seedHazardLibrary, HAZARD_CONTROLS, legislationFor } from './seedHazardLibrary.js'
+import { seedHazardLibrary, HAZARD_CONTROLS, HAZARDS, FIFO_HAZARDS, legislationFor } from './seedHazardLibrary.js'
 
 // Uses Node's built-in node:sqlite (stable-ish since Node 22.5, no native
 // build step required) rather than better-sqlite3, which needs a compiled
@@ -362,6 +362,21 @@ try {
   const updateControls = db.prepare('UPDATE hazard_library SET controls = ? WHERE name = ?')
   for (const [name, controls] of Object.entries(HAZARD_CONTROLS)) {
     updateControls.run(JSON.stringify(controls), name)
+  }
+}
+
+// Backfill: add the WA FIFO hazards to databases seeded before they existed.
+// Inserts only when a hazard of that name is missing, so it is safe to repeat
+// and leaves existing assessments untouched. WA citation is refreshed too.
+{
+  const exists = db.prepare('SELECT id FROM hazard_library WHERE name = ?')
+  const ins = db.prepare(
+    'INSERT INTO hazard_library (name, category, description, controls, legislation) VALUES (?, ?, ?, ?, ?)'
+  )
+  for (const h of HAZARDS.filter((x) => FIFO_HAZARDS.includes(x.name))) {
+    if (!exists.get(h.name)) {
+      ins.run(h.name, h.category, h.description, JSON.stringify(HAZARD_CONTROLS[h.name]), JSON.stringify(legislationFor(h.name)))
+    }
   }
 }
 
