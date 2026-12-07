@@ -102,9 +102,11 @@ export const SECTORS: Sector[] = [
       { name: 'Remote or isolated work', description: 'Work performed alone or in isolation, with limited access to support or assistance on site.' },
       { name: 'High job demands', description: 'Sustained high workload, time pressure, or cognitive demand in safety-critical roles that exceeds a worker\'s capacity to cope.' },
       { name: 'Exposure to traumatic events or content', description: 'Direct or vicarious exposure to distressing incidents, near-misses, or their aftermath.' },
+      { name: 'Roster length and compression', description: 'Long swings, compressed days off, or little time between swings that limit recovery and time at home.' },
+      { name: 'Workers\' accommodation conditions', description: 'Noisy, unpredictable or insecure accommodation with few chances for privacy, rest or meaningful social contact.' },
     ],
     legislationNote:
-      'Under the WHS Regulations in each state and territory, a PCBU\'s duty to manage psychosocial risk covers fatigue and isolation the same way it covers a fall hazard: identify it, assess it, and eliminate or minimise it so far as reasonably practicable. Roster design and site communication plans for remote crews fall squarely inside that duty, not outside it.',
+      'Under the WHS Regulations in each state and territory, a PCBU\'s duty to manage psychosocial risk covers fatigue and isolation the same way it covers a fall hazard: identify it, assess it, and eliminate or minimise it so far as reasonably practicable. Roster design and site communication plans for remote crews fall squarely inside that duty, not outside it. In Western Australia, a separate approved code covers psychosocial risks for FIFO workers in the resources and construction sectors, including at workers\' accommodation. See our WA guide.',
   },
   {
     slug: 'transport-logistics',
