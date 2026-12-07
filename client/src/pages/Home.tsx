@@ -15,6 +15,7 @@ import { Button } from '../components/ui/Button'
 import { Card } from '../components/ui/Card'
 import logo from '../assets/humanora-logo.png'
 import { usePageMeta } from '../lib/seo'
+import { GapCheckPopup } from '../components/GapCheckPopup'
 
 // Public marketing page, the front door for visitors who aren't signed in
 // yet. Deliberately its own layout (not the in-app Topbar/Layout), since it
@@ -123,6 +124,7 @@ export function Home() {
 
   return (
     <div className="bg-canvas">
+      <GapCheckPopup />
       <header className="sticky top-0 z-10 bg-navy">
         <div className="h-[3px] bg-gradient-to-r from-accent via-accent to-navy" />
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-3">
